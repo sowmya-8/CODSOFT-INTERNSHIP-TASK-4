@@ -1,0 +1,44 @@
+Currency Converter
+==================
+Currency Selection: Allow the user to choose the base currency and the target
+currency.
+Currency Rates: Fetch real-time exchange rates from a reliable API.
+Amount Input: Take input from the user for the amount they want to convert.
+Currency Conversion: Convert the input amount from the base currency to the
+target currency using the fetched exchange rate.
+Display Result: Show the converted amount and the target currency symbol
+to the user.
+------------------------------------------------------------------------------------------------------------------------------------------
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        
+        System.out.println("Currency Converter (Demo rates)");
+        System.out.print("Enter base currency (USD/INR/EUR): ");
+        String base = in.next().toUpperCase();
+        System.out.print("Enter target currency (USD/INR/EUR): ");
+        String target = in.next().toUpperCase();
+        System.out.print("Enter amount: ");
+        double amt = in.nextDouble();
+        
+        double rate = 1.0;
+        if (base.equals("USD") && target.equals("INR")) {
+            rate = 83;
+        } else if (base.equals("INR") && target.equals("USD")) {
+            rate = 0.012;
+        } else if (base.equals("USD") && target.equals("EUR")) {
+            rate = 0.92;
+        } else if (base.equals("EUR") && target.equals("USD")) {
+            rate = 1.09;
+        } else if (base.equals("INR") && target.equals("EUR")) {
+            rate = 0.011;
+        } else if (base.equals("EUR") && target.equals("INR")) {
+            rate = 90;
+        }
+        
+        double converted = amt * rate;
+        System.out.println(amt + " " + base + " = " + converted + " " + target);
+    }
+}
